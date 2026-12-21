@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="robots" content="noindex">
+<title>Ảnh xem trước</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1200px;height:630px;overflow:hidden;font-family:Inter,"Helvetica Neue",Arial,sans-serif;color:#141B2B;background:linear-gradient(160deg,#E6EDFF 0%,#F7FAFF 55%,#fff 100%);padding:56px 64px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:16px;font-size:30px;font-weight:800}
+.top img{width:60px;height:60px}
+.tag{margin-top:52px;align-self:flex-start;font-size:28px;font-weight:600;padding:10px 24px;border-radius:999px}
+h1{margin-top:24px;font-size:62px;line-height:1.14;font-weight:800;letter-spacing:-.025em;max-width:1040px;text-wrap:balance}
+.bot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:26px;color:#59657D;font-weight:500}
+.cta{background:linear-gradient(76deg,#1B49F5,#5993FF);color:#fff;font-weight:600;padding:16px 30px;border-radius:14px}
+</style></head><body>
+<div class="top"><img src="assets/amis-logo.svg" alt="">MISA AMIS Kế toán</div>
+<p class="tag" id="tag"></p>
+<h1 id="h1"></h1>
+<div class="bot"><span>AVA làm, kế toán kiểm soát</span><span class="cta">Đăng ký demo dữ liệu mẫu</span></div>
+<script src="data.js"></script>
+<script>
+var k=new URLSearchParams(location.search).get('k')||'sme',I=window.LP_INDUSTRIES.filter(function(i){return i.k===k})[0]||window.LP_INDUSTRIES[0];
+document.getElementById('tag').textContent=I.ic+'  Ngành '+I.lb;
+document.getElementById('tag').style.background='color-mix(in srgb,'+I.acc+' 22%,#fff)';
+var h=document.getElementById('h1');h.textContent=I.h1;if(I.h1.length>62)h.style.fontSize='54px';
+</script></body></html>

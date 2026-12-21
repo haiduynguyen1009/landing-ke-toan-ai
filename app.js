@@ -4,6 +4,16 @@
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
   var params = new URLSearchParams(location.search);
+  var meta = function (n) { var m = document.querySelector('meta[name="' + n + '"]'); return m ? m.content : ''; };
+  var ROOT = meta('lp-root') || './', PAGE_K = meta('lp-industry') || CFG.defaultIndustry || 'sme';
+  function indUrl(k) { /* giữ nv, utm khi đổi ngành */
+    var q = new URLSearchParams(params); q.delete('nganh');
+    var qs = q.toString();
+    return ROOT + (k === 'sme' ? '' : k + '/') + (qs ? '?' + qs : '');
+  }
+  /* link cũ dạng ?nganh=... chuyển sang đường dẫn riêng của ngành */
+  var oldK = params.get('nganh');
+  if (oldK && oldK !== PAGE_K && INDS.some(function (i) { return i.k === oldK; })) { location.replace(indUrl(oldK) + location.hash); return; }
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var esc = function (s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); };
   var cap = function (s) { return s.charAt(0).toUpperCase() + s.slice(1); };
@@ -50,27 +60,17 @@
   var IND, R;
   function findInd(k) { for (var i = 0; i < INDS.length; i++) if (INDS[i].k === k) return INDS[i]; return null; }
 
-  function onAccent(hex) { /* chữ trên nền màu nhấn: đen hay trắng */
-    var n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255;
-    return (r * 299 + g * 587 + b * 114) / 1000 > 150 ? '#0C1B33' : '#fff';
-  }
-
-  function setIndustry(k, push) {
+  function setIndustry(k) {
     IND = findInd(k) || findInd(CFG.defaultIndustry) || INDS[0];
     R = rng(INDS.indexOf(IND) * 7919 + 17);
     var root = document.documentElement.style;
     root.setProperty('--acc', IND.acc);
-    root.setProperty('--on-acc', onAccent(IND.acc));
     var txt = { ic: IND.ic, lb: IND.lb, h1: IND.h1, lead: IND.lead, co: IND.co, mo: IND.mo, kh: IND.kh, dt: IND.dt, nccCap: cap(IND.ncc) };
     $$('[data-i]').forEach(function (e) { e.textContent = txt[e.getAttribute('data-i')] || ''; });
     $('#pains').innerHTML = IND.pains.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
     $('#fts').innerHTML = IND.ft.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
-    document.title = 'Phần mềm kế toán AI cho ngành ' + IND.lb + ' | AMIS Kế toán';
-    $$('#indList button').forEach(function (b) { b.setAttribute('aria-current', b.dataset.k === IND.k); });
-    if (push) {
-      params.set('nganh', IND.k);
-      history.replaceState(null, '', location.pathname + '?' + params.toString() + location.hash);
-    }
+    $('#heroChecks').innerHTML = ['Hóa đơn ' + first(IND.mo) + ' từ meInvoice tự vào sổ', 'Công nợ ' + IND.kh + ' đối chiếu tự động', 'Lãi lỗ ' + IND.dt + ' xem ngay trên điện thoại'].map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
+    $$('#indList a').forEach(function (b) { b.setAttribute('aria-current', b.dataset.k === IND.k); });
     heroLedger(); renderFlow(); renderAsks(); resetChat(); resetEco();
   }
 
@@ -258,7 +258,7 @@
         .catch(function () { err.textContent = 'Chưa gửi được do lỗi mạng. Anh/chị thử lại hoặc nhắn Zalo giúp.'; err.hidden = false; })
         .then(function () { btn.disabled = false; btn.textContent = 'Đăng ký demo'; });
     } else if (NV && NV.email) {
-      var body = ['Họ tên: ' + d.name, 'Điện thoại: ' + d.phone, 'Email: ' + d.email, 'Công ty: ' + d.company, 'Chức danh: ' + d.title, 'Lĩnh vực: ' + d.nganh, 'Nội dung: ' + d.message].join('\n');
+      var body = ['Họ tên: ' + d.name, 'Điện thoại: ' + d.phone, 'Công ty: ' + d.company, 'Lĩnh vực: ' + d.nganh].join('\n');
       location.href = 'mailto:' + NV.email + '?subject=' + encodeURIComponent('Đăng ký demo AMIS Kế toán - ' + d.name) + '&body=' + encodeURIComponent(body);
       ok.textContent = 'Ứng dụng email vừa mở với nội dung điền sẵn, anh/chị bấm Gửi để hoàn tất.'; ok.hidden = false;
     } else {
@@ -268,16 +268,19 @@
 
   /* ===== khởi động ===== */
   var dlg = $('#indDlg');
-  $('#indList').innerHTML = INDS.map(function (i) { return '<button type="button" data-k="' + i.k + '"><span aria-hidden="true">' + i.ic + '</span>' + esc(i.lb) + '</button>'; }).join('');
+  $('#indList').innerHTML = INDS.map(function (i) { return '<a href="' + indUrl(i.k) + '" data-k="' + i.k + '"><span aria-hidden="true">' + i.ic + '</span>' + esc(i.lb) + '</a>'; }).join('');
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-open-ind],[data-close-ind],#indList button,.asks button,#procTabs button,#modTabs button');
+    var t = e.target.closest('[data-open-ind],[data-close-ind],.asks button,#procTabs button,#modTabs button,#demoTabs button');
     if (!t) { if (e.target === dlg) dlg.close(); return; }
     if (t.matches('[data-open-ind]')) dlg.showModal();
     else if (t.matches('[data-close-ind]')) dlg.close();
-    else if (t.matches('#indList button')) { dlg.close(); setIndustry(t.dataset.k, true); renderMod(0); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); }
     else if (t.matches('.asks button')) ask(t);
     else if (t.matches('#procTabs button')) { flowKey = t.dataset.flow; runFlow(); }
     else if (t.matches('#modTabs button')) renderMod(+t.dataset.mod);
+    else if (t.matches('#demoTabs button')) {
+      $$('#demoTabs button').forEach(function (b) { b.setAttribute('aria-selected', b === t); });
+      $$('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== t.dataset.demo; });
+    }
   });
   ['rInv', 'rBank', 'rDebt'].forEach(function (id) { $('#' + id).addEventListener('input', calc); });
   $('#procRun').addEventListener('click', runFlow);
@@ -286,13 +289,13 @@
   $('#leadForm').addEventListener('submit', submitLead);
 
   applyStaff();
-  setIndustry(params.get('nganh') || CFG.defaultIndustry, false);
+  setIndustry(PAGE_K);
   renderMod(0);
   calc();
 
   /* chạy quy trình lần đầu khi cuộn tới */
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); runFlow(); } }, { threshold: 0.35 });
-    io.observe($('#quy-trinh .proc'));
+    io.observe($('#demo .proc'));
   }
 })();

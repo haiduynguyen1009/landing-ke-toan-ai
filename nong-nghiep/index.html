@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!--META-->
+<title>Phần mềm kế toán AI cho ngành Nông, lâm nghiệp và thủy sản | MISA AMIS Kế toán</title>
+<meta name="description" content="Giống, thức ăn, thuốc dùng cho nhiều ao, chuồng, mùa vụ cùng lúc; bán cho nhà máy và thương lái theo giá từng ngày. AVA tập hợp chi phí theo đối tượng nuôi trồng, kế toán…">
+<meta name="lp-industry" content="nong-nghiep">
+<meta name="lp-root" content="../">
+<link rel="canonical" href="https://haiduynguyen1009.github.io/landing-ke-toan-ai/nong-nghiep/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MISA AMIS Kế toán">
+<meta property="og:url" content="https://haiduynguyen1009.github.io/landing-ke-toan-ai/nong-nghiep/">
+<meta property="og:title" content="Hết vụ là có giá vốn từng ao, từng chuồng">
+<meta property="og:description" content="Giống, thức ăn, thuốc dùng cho nhiều ao, chuồng, mùa vụ cùng lúc; bán cho nhà máy và thương lái theo giá từng ngày. AVA tập hợp chi phí theo đối tượng nuôi trồng, kế toán…">
+<meta property="og:image" content="https://haiduynguyen1009.github.io/landing-ke-toan-ai/og/nong-nghiep.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<!--/META-->
+<link rel="icon" type="image/svg+xml" href="../assets/amis-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#hero" aria-label="MISA AMIS Kế toán">
+      <img class="brand-logo" src="../assets/amis-logo.svg" width="36" height="36" alt="">
+      <span><b>MISA AMIS Kế toán</b><small>Trợ lý AI MISA AVA</small></span>
+    </a>
+    <button class="ind-btn" type="button" data-open-ind aria-haspopup="dialog">
+      <span data-i="ic" aria-hidden="true"></span>
+      <span><small>Lĩnh vực</small><b data-i="lb"></b></span>
+      <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <nav class="top-act">
+      <a class="tel" data-staff data-tel href="#"><span data-nv="ph"></span></a>
+      <a class="btn btn-line" data-staff data-zl href="#" target="_blank" rel="noopener">Nhắn Zalo</a>
+      <a class="btn btn-acc" href="#dang-ky">Đăng ký demo</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ===== HERO ===== -->
+<section class="hero" id="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="hero-tag"><span data-i="ic" aria-hidden="true"></span> AMIS Kế toán cho ngành <span data-i="lb"></span></p>
+      <h1 data-i="h1"></h1>
+      <p class="lead" data-i="lead"></p>
+      <ul class="checks" id="heroChecks"></ul>
+      <div class="cta-row">
+        <a class="btn btn-acc btn-lg" href="#dang-ky">Đăng ký demo dữ liệu mẫu</a>
+        <a class="btn btn-line btn-lg" data-staff data-zl href="#" target="_blank" rel="noopener">Nhắn Zalo <span data-nv="sh"></span></a>
+      </div>
+    </div>
+
+    <div class="ledger" aria-label="Sổ nhật ký minh họa">
+      <div class="ledger-head">
+        <div><b>Sổ nhật ký chung</b><small data-i="co"></small></div>
+        <span class="chip-demo">Dữ liệu minh họa</span>
+      </div>
+      <table>
+        <thead><tr><th>Diễn giải</th><th>Nợ</th><th>Có</th><th class="num">Số tiền</th><th></th></tr></thead>
+        <tbody id="heroRows"></tbody>
+      </table>
+      <div class="ledger-foot" id="heroStamp" hidden>
+        <span class="stamp">Kế toán đã duyệt</span>
+        <span>4 chứng từ AVA lập, kế toán xem lại rồi ghi sổ.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap stats">
+    <div><b>350.000+</b><span>doanh nghiệp, tổ chức dùng MISA AMIS</span></div>
+    <div><b>200+</b><span>báo cáo tài chính, quản trị có sẵn</span></div>
+    <div><b>17</b><span>ngân hàng kết nối trực tiếp</span></div>
+    <div><b>99, 133, 58</b><span>đáp ứng các Thông tư kế toán hiện hành</span></div>
+  </div>
+</section>
+
+<!-- ===== MÁY TÍNH ===== -->
+<section class="sec" id="tinh-gio">
+  <div class="wrap calc">
+    <div class="calc-in">
+      <h2>Mỗi tháng kế toán ngành <span data-i="lb"></span> mất bao nhiêu giờ nhập tay?</h2>
+      <p class="sub">Kéo theo khối lượng thực tế của doanh nghiệp anh/chị.</p>
+
+      <label class="slider">
+        <span class="slider-top"><span>Hóa đơn đầu vào mỗi tháng</span><output id="oInv">90</output></span>
+        <input type="range" id="rInv" min="10" max="1000" step="10" value="90">
+        <small>Hóa đơn mua <span data-i="mo"></span>: nhập, kiểm tra mã số thuế, hạch toán</small>
+      </label>
+      <label class="slider">
+        <span class="slider-top"><span>Giao dịch ngân hàng mỗi tháng</span><output id="oBank">300</output></span>
+        <input type="range" id="rBank" min="50" max="3000" step="50" value="300">
+        <small>Đối chiếu sao kê, hạch toán thu chi</small>
+      </label>
+      <label class="slider">
+        <span class="slider-top"><span>Đối tượng cần đối chiếu công nợ</span><output id="oDebt">60</output></span>
+        <input type="range" id="rDebt" min="5" max="500" step="5" value="60">
+        <small><span data-i="nccCap"></span> và <span data-i="kh"></span></small>
+      </label>
+
+      <details class="assume">
+        <summary>Cách tính (giả định)</summary>
+        <p>Làm tay: 5 phút mỗi hóa đơn, 1,5 phút mỗi giao dịch ngân hàng, 12 phút mỗi đối tượng công nợ. Có AVA, kế toán chỉ còn kiểm tra: 1 phút mỗi hóa đơn, 15 giây mỗi giao dịch, khoảng 2 phút mỗi đối tượng. Đây là con số ước lượng để anh/chị hình dung, không phải cam kết.</p>
+      </details>
+    </div>
+
+    <div class="calc-out">
+      <p class="calc-label">Thời gian lấy lại mỗi tháng</p>
+      <p class="calc-big"><span id="cSave">22</span> giờ</p>
+      <p class="calc-days">khoảng <span id="cDays">2,7</span> ngày công kế toán</p>
+      <div class="bars">
+        <div class="bar-row"><span>Làm tay</span><div class="bar"><i id="bMan" style="width:100%"></i></div><b id="cMan">27 giờ</b></div>
+        <div class="bar-row ava"><span>Có AVA</span><div class="bar"><i id="bAva" style="width:19%"></i></div><b id="cAva">5 giờ</b></div>
+      </div>
+      <a class="btn btn-white" href="#dang-ky">Xem demo với khối lượng này</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== KHÓ KHĂN / ĐÁP ỨNG ===== -->
+<section class="sec sec-tint" id="nganh">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Doanh nghiệp ngành <span data-i="lb"></span> thường vướng ở đâu?</h2>
+      <button class="link-btn" type="button" data-open-ind>Đổi lĩnh vực khác</button>
+    </div>
+    <div class="two">
+      <div class="pane pane-pain">
+        <h3>Khó khăn thường gặp</h3>
+        <ul id="pains"></ul>
+      </div>
+      <div class="pane pane-fit">
+        <h3>Nghiệp vụ đặc thù AMIS Kế toán đáp ứng</h3>
+        <ul id="fts"></ul>
+        <a class="btn btn-acc" href="#dang-ky">Xem demo trên dữ liệu ngành này</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== XEM AVA LÀM VIỆC ===== -->
+<section class="sec" id="demo">
+  <div class="wrap">
+    <h2>Xem AVA làm việc trên sổ sách mẫu ngành <span data-i="lb"></span></h2>
+    <div class="tabs" role="tablist" id="demoTabs">
+      <button role="tab" data-demo="proc" aria-selected="true">Quy trình hạch toán</button>
+      <button role="tab" data-demo="chat" aria-selected="false">Chat với AVA</button>
+      <button role="tab" data-demo="eco" aria-selected="false">Duyệt trên điện thoại</button>
+    </div>
+
+    <div data-panel="proc">
+      <p class="sub">Bước màu tím do AVA tự làm. Bước màu cam là phần kế toán duyệt. Không có bút toán nào vào sổ mà kế toán không biết.</p>
+      <div class="tabs tabs-sub" role="tablist" id="procTabs">
+        <button role="tab" data-flow="mua" aria-selected="true">Mua hàng</button>
+        <button role="tab" data-flow="ban" aria-selected="false">Bán hàng</button>
+        <button role="tab" data-flow="nh" aria-selected="false">Ngân hàng</button>
+      </div>
+      <div class="proc">
+        <ol class="steps" id="procSteps"></ol>
+        <div class="book">
+          <div class="ledger-head">
+            <div><b>Sổ kế toán</b><small>Chứng từ AVA lập sẽ ghi vào đây</small></div>
+            <span class="chip-demo">Dữ liệu minh họa</span>
+          </div>
+          <table>
+            <thead><tr><th>Diễn giải</th><th>Định khoản</th><th class="num">Số tiền</th></tr></thead>
+            <tbody id="procBook"></tbody>
+          </table>
+          <div class="book-foot">
+            <span>AVA đảm nhận <b id="procCount">0/0</b> bước</span>
+            <button class="btn btn-line" type="button" id="procRun">Chạy quy trình</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div data-panel="chat" hidden>
+      <p class="sub">Không cần nhớ menu. Bấm một câu để xem AVA trả lời Giám đốc và Kế toán thế nào.</p>
+      <div class="chat-grid">
+        <div>
+          <h3 class="ask-h">Giám đốc hỏi</h3>
+          <div class="asks" id="askGD"></div>
+          <h3 class="ask-h">Kế toán ra lệnh</h3>
+          <div class="asks" id="askKT"></div>
+        </div>
+        <div class="chatbox">
+          <div class="chat-top"><b>Trợ lý AI MISA AVA</b><span class="chip-demo">Hội thoại minh họa</span></div>
+          <div class="chat-log" id="chatLog" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+
+    <div data-panel="eco" hidden>
+      <p class="sub">Bấm Duyệt để xem đề nghị từ AMIS Quy trình sang AMIS Kế toán thế nào. Dữ liệu không phải nhập hai lần.</p>
+      <div class="eco">
+        <div class="phone">
+          <div class="phone-top">AMIS Quy trình<small>Đề nghị chờ tôi duyệt</small></div>
+          <div class="req" id="reqCard">
+            <b id="reqTitle"></b>
+            <small>Phòng Mua hàng</small>
+            <p class="req-amt"><span id="reqAmt"></span> ₫</p>
+            <p class="req-st" id="reqSt">Chờ Giám đốc duyệt</p>
+            <div class="req-act">
+              <button class="btn btn-acc" type="button" id="reqOk">Duyệt đề nghị</button>
+              <button class="btn btn-line" type="button" id="reqReset" hidden>Làm lại</button>
+            </div>
+          </div>
+        </div>
+        <ol class="eco-flow">
+          <li class="on">Nhân viên lập đề nghị</li>
+          <li id="ecoS2">Giám đốc duyệt trên điện thoại</li>
+          <li id="ecoS3">AMIS Kế toán sinh chứng từ</li>
+        </ol>
+        <div class="book">
+          <div class="ledger-head">
+            <div><b>Chứng từ chờ ghi sổ</b><small>Kế toán kiểm tra rồi ghi sổ</small></div>
+            <span class="chip-demo">Dữ liệu minh họa</span>
+          </div>
+          <table>
+            <thead><tr><th>Số CT</th><th>Diễn giải</th><th>Định khoản</th><th class="num">Số tiền</th></tr></thead>
+            <tbody id="ecoBook"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TÍNH NĂNG ===== -->
+<section class="sec sec-tint" id="tinh-nang">
+  <div class="wrap">
+    <h2>Phần còn lại của phòng kế toán cũng nằm trong một phần mềm</h2>
+    <div class="tabs" role="tablist" id="modTabs">
+      <button role="tab" data-mod="0" aria-selected="true">Ngân hàng điện tử</button>
+      <button role="tab" data-mod="1" aria-selected="false">Hóa đơn meInvoice</button>
+      <button role="tab" data-mod="2" aria-selected="false">Thuế mTax</button>
+      <button role="tab" data-mod="3" aria-selected="false">200+ báo cáo</button>
+      <button role="tab" data-mod="4" aria-selected="false">Hệ sinh thái</button>
+    </div>
+    <div class="mod" id="modBody"></div>
+
+    <details class="ai-lib">
+      <summary>Xem hơn 20 tính năng AI có sẵn trong phần mềm</summary>
+      <div class="ai-grid">
+        <article>
+          <h3>Báo cáo và phân tích <small>Giám đốc</small></h3>
+          <ul>
+            <li>AVA phân tích tài chính: đánh giá hiệu quả, dự báo</li>
+            <li>Phân tích và gửi báo cáo định kỳ cho lãnh đạo</li>
+            <li>Tìm báo cáo theo mục đích sử dụng</li>
+            <li>Phân tích biểu đồ: xu hướng, rủi ro, giải pháp</li>
+            <li>Gợi ý phương pháp tính giá thành theo loại hình sản xuất</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Hóa đơn và chứng từ <small>Kế toán</small></h3>
+          <ul>
+            <li>Tự động hạch toán hóa đơn đầu vào qua meInvoice</li>
+            <li>Tự động hạch toán hóa đơn đầu ra đã phát hành</li>
+            <li>Hạch toán bút toán định kỳ đúng chu kỳ</li>
+            <li>Gợi ý tài khoản hạch toán theo lịch sử</li>
+            <li>Gợi ý mặt hàng trên chứng từ mua, bán</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Ngân hàng và công nợ <small>Kế toán</small></h3>
+          <ul>
+            <li>Tự động đối chiếu sao kê ngân hàng</li>
+            <li>Đối chiếu công nợ nhà cung cấp</li>
+            <li>Đối chiếu công nợ khách hàng</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Kiểm soát và thuế <small>Kế toán trưởng</small></h3>
+          <ul>
+            <li>Kiểm tra chi phí, phát hiện sai sót</li>
+            <li>Gợi ý hồ sơ hạch toán còn thiếu</li>
+            <li>Tra cứu hàng hóa giảm thuế</li>
+            <li>Chuẩn hóa địa chỉ giao hàng theo địa giới mới</li>
+          </ul>
+        </article>
+        <article>
+          <h3>Trợ lý và tiện ích <small>Mọi người</small></h3>
+          <ul>
+            <li>Hỏi đáp Chuyên gia kế toán AI 24/7</li>
+            <li>Ra lệnh bằng câu chat: lập tờ khai, khấu hao, kết chuyển lãi lỗ</li>
+            <li>Thiết kế mẫu in chứng từ</li>
+            <li>Soạn email nhắc nợ đa ngôn ngữ</li>
+            <li>Dịch nội dung chứng từ</li>
+          </ul>
+        </article>
+      </div>
+      <p class="note">Tính năng AI có thể khác nhau theo gói sản phẩm.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ===== VAI TRÒ ===== -->
+<section class="sec" id="vai-tro">
+  <div class="wrap">
+    <h2>Giám đốc nắm số. Kế toán nhẹ việc. Kế toán trưởng yên tâm ký.</h2>
+    <div class="roles">
+      <article>
+        <h3>Giám đốc</h3>
+        <blockquote>Tôi cần biết lãi lỗ <span data-i="dt"></span> và dòng tiền ngay bây giờ.</blockquote>
+        <ul><li>Báo cáo theo thời gian thực, xem trên điện thoại</li><li>Phân tích tài chính kèm khuyến nghị</li><li>Biết khách nào nợ quá hạn để thu hồi</li></ul>
+      </article>
+      <article>
+        <h3>Kế toán</h3>
+        <blockquote>Tôi muốn bớt nhập liệu, bớt dò sổ.</blockquote>
+        <ul><li>Tự động hạch toán hóa đơn, bút toán định kỳ</li><li>Tự động đối chiếu sao kê, công nợ</li><li>Chuyên gia kế toán AI giải đáp nghiệp vụ</li></ul>
+      </article>
+      <article>
+        <h3>Kế toán trưởng</h3>
+        <blockquote>Tôi cần số liệu đúng trước khi ký.</blockquote>
+        <ul><li>Tự động kiểm tra chi phí, phát hiện sai sót</li><li>Gợi ý hồ sơ chứng từ còn thiếu theo nghiệp vụ</li><li>Đáp ứng chế độ kế toán mới khi quyết toán thuế</li></ul>
+      </article>
+    </div>
+    <dl class="trust">
+      <div><dt>Chế độ kế toán hiện hành</dt><dd>Thông tư 99/2025/TT-BTC, 133/2016/TT-BTC và 58/2026/TT-BTC.</dd></div>
+      <div><dt>30 năm+ kinh nghiệm</dt><dd>MISA phát triển phần mềm kế toán từ năm 1994.</dd></div>
+      <div><dt>Hạ tầng bảo mật</dt><dd>ISO 27001:2022, ISO 27017:2015, ISO 9001:2015, CSA STAR, CMMI DEV/3.</dd></div>
+      <div><dt>Kết nối 80+ phần mềm</dt><dd>Hóa đơn điện tử, ngân hàng điện tử, thuế điện tử và phần mềm bán hàng.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ===== LIÊN HỆ ===== -->
+<section class="sec sec-tint" id="dang-ky">
+  <div class="wrap contact">
+    <div class="person">
+      <h2>Muốn xem AVA chạy trên đúng nghiệp vụ của mình?</h2>
+      <div data-staff>
+        <p class="sub">Nhắn <span data-nv="sh"></span> tình hình phòng kế toán hiện tại, hoặc để lại số điện thoại để được demo trên dữ liệu mẫu theo ngành.</p>
+        <div class="who">
+          <span class="avatar" data-nv="ini" aria-hidden="true"></span>
+          <div><b data-nv="full"></b><small>MISA, tư vấn giải pháp AMIS Kế toán</small></div>
+        </div>
+        <ul class="ways">
+          <li><span>Zalo</span><b data-nv="ph"></b><a class="btn btn-acc" data-zl href="#" target="_blank" rel="noopener">Nhắn Zalo</a></li>
+          <li><span>Điện thoại</span><b data-nv="ph"></b><a class="btn btn-line" data-tel href="#">Gọi ngay</a></li>
+          <li><span>Email</span><b data-nv="em"></b><a class="btn btn-line" data-ml href="#">Gửi email</a></li>
+        </ul>
+      </div>
+      <p class="sub" data-nostaff hidden>Để lại số điện thoại, chuyên viên MISA sẽ gọi lại và demo trên dữ liệu mẫu đúng ngành của anh/chị.</p>
+    </div>
+
+    <form class="form" id="leadForm" novalidate>
+      <h3>Đăng ký demo trên dữ liệu mẫu</h3>
+      <p class="form-sub">Demo đúng lĩnh vực <b data-i="lb"></b>, không cần cài đặt gì trước.</p>
+      <label>Họ và tên *<input name="name" required autocomplete="name"></label>
+      <label>Số điện thoại *<input name="phone" required inputmode="tel" autocomplete="tel"></label>
+      <label>Tên công ty<input name="company" autocomplete="organization"></label>
+      <p class="form-err" id="formErr" role="alert" hidden></p>
+      <button class="btn btn-acc btn-lg" type="submit">Đăng ký demo</button>
+      <p class="form-ok" id="formOk" role="status" hidden></p>
+      <p class="form-note">Thông tin chỉ dùng để liên hệ tư vấn AMIS Kế toán.</p>
+    </form>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec" id="hoi-dap">
+  <div class="wrap faq">
+    <h2>Anh/chị còn băn khoăn?</h2>
+    <details open><summary>AI có thay thế kế toán không?</summary><p>Không. AVA làm phần việc lặp lại như nhập liệu, đối chiếu, tổng hợp báo cáo. Kế toán vẫn kiểm soát, xem lại các điểm AI đánh dấu và chịu trách nhiệm về số liệu trước khi ghi sổ.</p></details>
+    <details><summary>Đang dùng Excel hoặc phần mềm khác, chuyển sang có phải nhập lại không?</summary><p>Danh mục và số dư đầu kỳ nhập được từ file Excel theo mẫu. Với dữ liệu từ phần mềm khác, chuyên viên MISA sẽ xem dữ liệu hiện có và tư vấn cách chuyển phù hợp trong buổi demo.</p></details>
+    <details><summary>Phần mềm có đáp ứng Thông tư 99, 133, 58 không?</summary><p>Có. AMIS Kế toán đáp ứng Thông tư 99/2025/TT-BTC, Thông tư 133/2016/TT-BTC và Thông tư 58/2026/TT-BTC, và được cập nhật khi chế độ kế toán thay đổi.</p></details>
+    <details><summary>Dữ liệu kế toán có an toàn không? Có cần cài đặt gì không?</summary><p>AMIS Kế toán chạy trên nền tảng web, đăng nhập bằng trình duyệt nên không cần cài đặt. Dữ liệu lưu trên hạ tầng của MISA đạt các chứng nhận ISO 27001, ISO 27017 và CSA STAR.</p></details>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <h2>Để AI lo phần việc lặp lại, anh/chị lo phần việc quan trọng</h2>
+    <div class="cta-row">
+      <a class="btn btn-white btn-lg" href="#dang-ky">Đăng ký demo dữ liệu mẫu</a>
+      <a class="btn btn-ghost btn-lg" data-staff data-zl href="#" target="_blank" rel="noopener">Nhắn Zalo <span data-nv="sh"></span></a>
+    </div>
+    <p class="note">Tính năng AI có thể khác nhau theo gói sản phẩm. Số liệu trong các khung mô phỏng là dữ liệu minh họa.</p>
+  </div>
+</footer>
+
+<div class="dock" data-staff>
+  <a data-zl href="#" target="_blank" rel="noopener">Zalo</a>
+  <a data-tel href="#">Gọi</a>
+  <a class="dock-main" href="#dang-ky">Đăng ký demo</a>
+</div>
+
+<dialog class="ind-dlg" id="indDlg" aria-label="Chọn lĩnh vực">
+  <div class="ind-dlg-head"><b>Xem theo lĩnh vực của doanh nghiệp</b><button type="button" data-close-ind aria-label="Đóng">✕</button></div>
+  <div class="ind-list" id="indList"></div>
+</dialog>
+
+<script src="../config.js"></script>
+<script src="../data.js"></script>
+<script src="../app.js"></script>
+</body>
+</html>
