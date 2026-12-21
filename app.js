@@ -65,7 +65,7 @@
     R = rng(INDS.indexOf(IND) * 7919 + 17);
     var root = document.documentElement.style;
     root.setProperty('--acc', IND.acc);
-    var txt = { ic: IND.ic, lb: IND.lb, h1: IND.h1, lead: IND.lead, co: IND.co, mo: IND.mo, kh: IND.kh, dt: IND.dt, nccCap: cap(IND.ncc) };
+    var txt = { ic: IND.ic, lb: IND.lb, h1: IND.h1, lead: IND.lead, co: IND.co, mo: IND.mo, kh: IND.kh, dt: IND.dt, nccCap: cap(IND.ncc), kh1: first(IND.kh), ncc1: first(IND.ncc), mo1: first(IND.mo) };
     $$('[data-i]').forEach(function (e) { e.textContent = txt[e.getAttribute('data-i')] || ''; });
     $('#pains').innerHTML = IND.pains.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
     $('#fts').innerHTML = IND.ft.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
@@ -155,20 +155,6 @@
       };
       if (reduce) go(); else flowTimers.push(setTimeout(go, 350 + i * 700));
     });
-  }
-
-  /* ===== tính năng theo phân hệ ===== */
-  var MODS = [
-    ['Kết nối trực tiếp 17 ngân hàng phổ biến', 'Mỗi ngân hàng hỗ trợ nhóm tính năng khác nhau.', ['Lập lệnh chi ngay trên phần mềm, gửi sang ngân hàng', 'Tra cứu số dư, lịch sử giao dịch không cần mở ứng dụng ngân hàng', 'Nhận biến động số dư khi khách hàng thanh toán', 'Hạch toán từ sao kê, đối chiếu ngân hàng, dự báo dòng tiền']],
-    ['Hóa đơn điện tử đi thẳng vào sổ', 'Kết nối sẵn với MISA meInvoice.', ['Nhận hóa đơn đầu vào dạng XML, kiểm tra tính hợp lệ', 'Kiểm tra tình trạng hoạt động của người bán theo mã số thuế', 'Phát hành hóa đơn đầu ra ngay trên chứng từ bán hàng', 'AVA hạch toán hóa đơn, kế toán duyệt trước khi ghi sổ']],
-    ['Kê khai và nộp thuế không rời phần mềm', 'Kết nối sẵn với MISA mTax.', ['Lập tờ khai từ số liệu đã hạch toán', 'Nộp tờ khai, nộp thuế điện tử ngay trên phần mềm', 'Ra lệnh cho AVA lập tờ khai bằng câu chat', 'Tra cứu hàng hóa được giảm thuế']],
-    ['Hơn 200 báo cáo, Giám đốc tự xem được', 'Xem trên máy tính hoặc điện thoại.', ['Báo cáo tài chính theo chế độ kế toán hiện hành', 'Báo cáo quản trị: doanh thu, chi phí, lãi lỗ ' + '{dt}', 'AVA phân tích số liệu, chỉ ra xu hướng và rủi ro', 'Gửi báo cáo định kỳ cho lãnh đạo']],
-    ['Dữ liệu từ bán hàng, phê duyệt tự về kế toán', 'Kết nối hơn 80 phần mềm quản trị, bán hàng.', ['Đề nghị thanh toán duyệt trên AMIS Quy trình chuyển thành chứng từ', 'Đơn hàng từ phần mềm bán hàng chuyển sang ghi doanh thu', 'Hóa đơn, ngân hàng, thuế điện tử dùng chung một dữ liệu', 'Không phải nhập cùng một số liệu hai lần']]
-  ];
-  function renderMod(i) {
-    var m = MODS[i];
-    $$('#modTabs button').forEach(function (b) { b.setAttribute('aria-selected', +b.dataset.mod === i); });
-    $('#modBody').innerHTML = '<div><h3>' + esc(m[0]) + '</h3><p>' + esc(m[1]) + '</p></div><ul>' + m[2].map(function (x) { return '<li>' + esc(x.replace('{dt}', IND.dt)) + '</li>'; }).join('') + '</ul>';
   }
 
   /* ===== chat ===== */
@@ -270,13 +256,12 @@
   var dlg = $('#indDlg');
   $('#indList').innerHTML = INDS.map(function (i) { return '<a href="' + indUrl(i.k) + '" data-k="' + i.k + '"><span aria-hidden="true">' + i.ic + '</span>' + esc(i.lb) + '</a>'; }).join('');
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-open-ind],[data-close-ind],.asks button,#procTabs button,#modTabs button,#demoTabs button');
+    var t = e.target.closest('[data-open-ind],[data-close-ind],.asks button,#procTabs button,#demoTabs button');
     if (!t) { if (e.target === dlg) dlg.close(); return; }
     if (t.matches('[data-open-ind]')) dlg.showModal();
     else if (t.matches('[data-close-ind]')) dlg.close();
     else if (t.matches('.asks button')) ask(t);
     else if (t.matches('#procTabs button')) { flowKey = t.dataset.flow; runFlow(); }
-    else if (t.matches('#modTabs button')) renderMod(+t.dataset.mod);
     else if (t.matches('#demoTabs button')) {
       $$('#demoTabs button').forEach(function (b) { b.setAttribute('aria-selected', b === t); });
       $$('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== t.dataset.demo; });
@@ -290,7 +275,6 @@
 
   applyStaff();
   setIndustry(PAGE_K);
-  renderMod(0);
   calc();
 
   /* chạy quy trình lần đầu khi cuộn tới */

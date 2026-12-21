@@ -77,20 +77,13 @@
     </div>
   </div>
 
-  <div class="wrap stats">
-    <div><b>350.000+</b><span>doanh nghiệp, tổ chức dùng MISA AMIS</span></div>
-    <div><b>200+</b><span>báo cáo tài chính, quản trị có sẵn</span></div>
-    <div><b>17</b><span>ngân hàng kết nối trực tiếp</span></div>
-    <div><b>99, 133, 58</b><span>đáp ứng các Thông tư kế toán hiện hành</span></div>
-  </div>
 </section>
 
 <!-- ===== MÁY TÍNH ===== -->
 <section class="sec" id="tinh-gio">
   <div class="wrap calc">
     <div class="calc-in">
-      <h2>Mỗi tháng kế toán ngành <span data-i="lb"></span> mất bao nhiêu giờ nhập tay?</h2>
-      <p class="sub">Kéo theo khối lượng thực tế của doanh nghiệp anh/chị.</p>
+      <h2>Mỗi tháng kế toán ngành <span data-i="lb"></span> mất bao nhiêu giờ nhập tay? <span class="h2-more">Kéo theo khối lượng thực tế của doanh nghiệp anh/chị.</span></h2>
 
       <label class="slider">
         <span class="slider-top"><span>Hóa đơn đầu vào mỗi tháng</span><output id="oInv">90</output></span>
@@ -128,10 +121,10 @@
 </section>
 
 <!-- ===== KHÓ KHĂN / ĐÁP ỨNG ===== -->
-<section class="sec sec-tint" id="nganh">
+<section class="sec" id="nganh">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Doanh nghiệp ngành <span data-i="lb"></span> thường vướng ở đâu?</h2>
+      <h2>Doanh nghiệp ngành <span data-i="lb"></span> thường vướng ở đâu? <span class="h2-more">Và những nghiệp vụ đặc thù AMIS Kế toán đã có sẵn.</span></h2>
       <button class="link-btn" type="button" data-open-ind>Đổi lĩnh vực khác</button>
     </div>
     <div class="two">
@@ -151,7 +144,7 @@
 <!-- ===== XEM AVA LÀM VIỆC ===== -->
 <section class="sec" id="demo">
   <div class="wrap">
-    <h2>Xem AVA làm việc trên sổ sách mẫu ngành <span data-i="lb"></span></h2>
+    <h2>Xem AVA làm việc trên sổ sách mẫu ngành <span data-i="lb"></span>. <span class="h2-more">AVA làm phần lặp lại, kế toán duyệt trước khi ghi sổ.</span></h2>
     <div class="tabs" role="tablist" id="demoTabs">
       <button role="tab" data-demo="proc" aria-selected="true">Quy trình hạch toán</button>
       <button role="tab" data-demo="chat" aria-selected="false">Chat với AVA</button>
@@ -237,17 +230,58 @@
 </section>
 
 <!-- ===== TÍNH NĂNG ===== -->
-<section class="sec sec-tint" id="tinh-nang">
+<section class="sec" id="tinh-nang">
   <div class="wrap">
-    <h2>Phần còn lại của phòng kế toán cũng nằm trong một phần mềm</h2>
-    <div class="tabs" role="tablist" id="modTabs">
-      <button role="tab" data-mod="0" aria-selected="true">Ngân hàng điện tử</button>
-      <button role="tab" data-mod="1" aria-selected="false">Hóa đơn meInvoice</button>
-      <button role="tab" data-mod="2" aria-selected="false">Thuế mTax</button>
-      <button role="tab" data-mod="3" aria-selected="false">200+ báo cáo</button>
-      <button role="tab" data-mod="4" aria-selected="false">Hệ sinh thái</button>
+    <h2>Phần còn lại của phòng kế toán cũng nằm trong một phần mềm. <span class="h2-more">Ngân hàng, hóa đơn, thuế và báo cáo dùng chung một dữ liệu.</span></h2>
+    <div class="bento">
+      <article class="b-card b-3">
+        <h3>Kết nối trực tiếp 17 ngân hàng</h3>
+        <p>Lập lệnh chi, tra số dư, nhận biến động số dư ngay trên phần mềm. Mỗi ngân hàng hỗ trợ nhóm tính năng khác nhau.</p>
+        <div class="b-ui" aria-hidden="true">
+          <div class="ui-row"><span>Tiền về từ <span data-i="kh1"></span></span><b>+58.350.000</b><i class="ok">Đã khớp</i></div>
+          <div class="ui-row"><span>Chi trả <span data-i="ncc1"></span></span><b>−86.680.000</b><i class="ok">Đã khớp</i></div>
+          <div class="ui-row"><span>Phí dịch vụ ngân hàng</span><b>−165.000</b><i class="new">AVA lập chứng từ</i></div>
+          <div class="ui-row"><span>Chuyển khoản chưa rõ nội dung</span><b>+12.400.000</b><i class="wait">Chờ kế toán xem</i></div>
+        </div>
+      </article>
+      <article class="b-card b-3">
+        <h3>Hóa đơn từ meInvoice đi thẳng vào sổ</h3>
+        <p>Nhận hóa đơn đầu vào dạng XML, kiểm tra người bán theo mã số thuế, phát hành hóa đơn đầu ra ngay trên chứng từ bán hàng.</p>
+        <div class="b-ui" aria-hidden="true">
+          <div class="ui-inv">
+            <div><small>Hóa đơn GTGT đầu vào</small><b>Mua <span data-i="mo1"></span></b></div>
+            <dl>
+              <div><dt>Người bán</dt><dd>Đang hoạt động</dd></div>
+              <div><dt>Thuế suất</dt><dd>10%</dd></div>
+              <div><dt>Tổng thanh toán</dt><dd>86.680.000</dd></div>
+            </dl>
+            <p class="ui-done">AVA đã hạch toán, chờ kế toán duyệt</p>
+          </div>
+        </div>
+      </article>
+      <article class="b-card b-2">
+        <h3>Kê khai, nộp thuế qua mTax</h3>
+        <p>Lập tờ khai từ số liệu đã hạch toán, nộp tờ khai và nộp thuế điện tử không rời phần mềm.</p>
+        <div class="b-ui" aria-hidden="true">
+          <ul class="ui-steps"><li class="on">Lập tờ khai GTGT</li><li class="on">Kế toán trưởng kiểm tra</li><li>Nộp tờ khai</li><li>Nộp thuế điện tử</li></ul>
+        </div>
+      </article>
+      <article class="b-card b-2">
+        <h3>Hơn 200 báo cáo, Giám đốc tự xem</h3>
+        <p>Báo cáo tài chính và quản trị, lãi lỗ <span data-i="dt"></span>, xem trên máy tính hoặc điện thoại.</p>
+        <div class="b-ui" aria-hidden="true">
+          <div class="ui-bars"><i style="height:42%"></i><i style="height:55%"></i><i style="height:48%"></i><i style="height:70%"></i><i style="height:64%"></i><i style="height:88%"></i></div>
+        </div>
+      </article>
+      <article class="b-card b-2">
+        <h3>Kết nối hơn 80 phần mềm</h3>
+        <p>Đề nghị thanh toán đã duyệt, đơn hàng đã bán tự chuyển thành chứng từ, không nhập hai lần.</p>
+        <div class="b-ui" aria-hidden="true">
+          <div class="ui-chips"><span>AMIS Quy trình</span><span>meInvoice</span><span>mTax</span><span>Ngân hàng điện tử</span><span>Phần mềm bán hàng</span></div>
+        </div>
+      </article>
     </div>
-    <div class="mod" id="modBody"></div>
+    <p class="note">Hình trong các ô là dữ liệu minh họa.</p>
 
     <details class="ai-lib">
       <summary>Xem hơn 20 tính năng AI có sẵn trong phần mềm</summary>
@@ -305,10 +339,23 @@
   </div>
 </section>
 
+<!-- ===== CON SỐ ===== -->
+<section class="band" id="con-so">
+  <div class="wrap">
+    <h2>Phần mềm kế toán của hơn 350.000 doanh nghiệp, tổ chức</h2>
+    <div class="band-stats">
+      <div><b>30 năm+</b><span>MISA phát triển phần mềm kế toán</span></div>
+      <div><b>200+</b><span>báo cáo tài chính, quản trị có sẵn</span></div>
+      <div><b>80+</b><span>phần mềm quản trị, bán hàng kết nối sẵn</span></div>
+      <div><b>17</b><span>ngân hàng kết nối trực tiếp</span></div>
+    </div>
+  </div>
+</section>
+
 <!-- ===== VAI TRÒ ===== -->
 <section class="sec" id="vai-tro">
   <div class="wrap">
-    <h2>Giám đốc nắm số. Kế toán nhẹ việc. Kế toán trưởng yên tâm ký.</h2>
+    <h2>Giám đốc nắm số. Kế toán nhẹ việc. Kế toán trưởng yên tâm ký. <span class="h2-more">Mỗi người một lợi ích nhìn thấy ngay.</span></h2>
     <div class="roles">
       <article>
         <h3>Giám đốc</h3>
@@ -327,10 +374,8 @@
       </article>
     </div>
     <dl class="trust">
-      <div><dt>Chế độ kế toán hiện hành</dt><dd>Thông tư 99/2025/TT-BTC, 133/2016/TT-BTC và 58/2026/TT-BTC.</dd></div>
-      <div><dt>30 năm+ kinh nghiệm</dt><dd>MISA phát triển phần mềm kế toán từ năm 1994.</dd></div>
+      <div><dt>Chế độ kế toán hiện hành</dt><dd>Đáp ứng Thông tư 99/2025/TT-BTC, 133/2016/TT-BTC và 58/2026/TT-BTC.</dd></div>
       <div><dt>Hạ tầng bảo mật</dt><dd>ISO 27001:2022, ISO 27017:2015, ISO 9001:2015, CSA STAR, CMMI DEV/3.</dd></div>
-      <div><dt>Kết nối 80+ phần mềm</dt><dd>Hóa đơn điện tử, ngân hàng điện tử, thuế điện tử và phần mềm bán hàng.</dd></div>
     </dl>
   </div>
 </section>
