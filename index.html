@@ -79,6 +79,14 @@
 
 </section>
 
+<!-- ===== CHỌN NHÓM NGÀNH (chỉ hiện ở trang chung) ===== -->
+<section class="sec sec-pick" id="chon-nganh" hidden>
+  <div class="wrap">
+    <h2>Doanh nghiệp anh/chị làm ngành gì? <span class="h2-more">Chọn nhóm để xem khó khăn và sổ sách mẫu đúng ngành mình.</span></h2>
+    <div class="grp-list" id="grpHome"></div>
+  </div>
+</section>
+
 <!-- ===== MÁY TÍNH ===== -->
 <section class="sec" id="tinh-gio">
   <div class="wrap calc">
@@ -444,8 +452,16 @@
 </div>
 
 <dialog class="ind-dlg" id="indDlg" aria-label="Chọn lĩnh vực">
-  <div class="ind-dlg-head"><b>Xem theo lĩnh vực của doanh nghiệp</b><button type="button" data-close-ind aria-label="Đóng">✕</button></div>
-  <div class="ind-list" id="indList"></div>
+  <div class="ind-dlg-head">
+    <b>Doanh nghiệp anh/chị làm ngành gì?</b><button type="button" data-close-ind aria-label="Đóng">✕</button>
+    <input type="search" id="indQ" placeholder="Tìm nhanh: thuốc, quán ăn, gara…" aria-label="Tìm lĩnh vực" autocomplete="off">
+  </div>
+  <div class="grp-list" id="grpDlg"></div>
+  <div class="pick" id="pick" hidden>
+    <div class="ind-list" id="indList" aria-live="polite"></div>
+    <aside class="ind-prev" id="indPrev"></aside>
+  </div>
+  <a class="ind-all" id="indAll" href="#">Ngành khác, xem bản chung cho mọi doanh nghiệp</a>
 </dialog>
 
 <script src="config.js"></script>

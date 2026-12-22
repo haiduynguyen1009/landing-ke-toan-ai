@@ -2,6 +2,46 @@
    k mã trên URL, lb tên, ic biểu tượng, acc màu nhấn, co công ty mẫu (hư cấu),
    h1 tiêu đề, lead đoạn mở, pains khó khăn, ft nghiệp vụ AMIS Kế toán đáp ứng,
    mo hàng mua vào, ncc bên bán, kh bên mua, dt chiều phân tích lãi lỗ */
+
+/* 4 nhóm trong bảng chọn lĩnh vực. items: [mã ngành, dòng mô tả, từ khóa để tìm] */
+window.LP_GROUPS = [
+{g:"thuong-mai",lb:"Thương mại",vd:"Phân phối, bán lẻ, dược phẩm, điện máy",
+ art:'<rect x="14" y="26" width="52" height="38" rx="3" fill="#fff" stroke="#1B49F5" stroke-width="2"/><path d="M10 26l6-14h48l6 14z" fill="#1B49F5"/><path d="M22 12l-3 14h14l1-14zM46 12l1 14h14l-3-14z" fill="#A9C4FF"/><rect x="21" y="36" width="16" height="28" fill="#A9C4FF"/><rect x="43" y="36" width="16" height="14" fill="#DCE7FF"/><rect x="76" y="42" width="24" height="22" rx="2" fill="#F6B26B"/><path d="M85 42h6v9h-6z" fill="#D9660A"/><rect x="82" y="24" width="18" height="18" rx="2" fill="#FFD9AE"/><path d="M89 24h5v7h-5z" fill="#D9660A"/>',
+ items:[
+  ["phan-phoi","Bán sỉ qua đại lý, nhiều kho, nhiều khu vực","bán buôn bán sỉ đại lý nhà phân phối hàng tiêu dùng npp"],
+  ["ban-le","Chuỗi cửa hàng, siêu thị mini, shop","cửa hàng shop siêu thị tạp hóa mini mart bán online"],
+  ["duoc-pham","Thuốc theo số lô, hạn dùng, trình dược viên","thuốc nhà thuốc hiệu thuốc thực phẩm chức năng tân dược"],
+  ["thuc-pham","Sản xuất, phân phối thực phẩm, đồ uống đóng gói","đồ ăn đồ uống bánh kẹo nước giải khát sữa gia vị"],
+  ["hoa-my-pham","Mỹ phẩm, chất tẩy rửa, hóa chất","mỹ phẩm hóa chất chất tẩy rửa sơn làm đẹp dầu gội"],
+  ["thiet-bi-dien-may","Điện máy, gia dụng, thiết bị theo model","điện tử điện lạnh gia dụng máy lạnh tivi điện thoại máy tính thiết bị điện"],
+  ["vat-lieu-xay-dung","Thép, xi măng, gạch, nhiều đơn vị tính","sắt thép xi măng gạch cát đá tôn vlxd"],
+  ["o-to-xe-may","Xe theo số khung, phụ tùng, dịch vụ sửa xe","xe hơi xe máy phụ tùng gara garage sửa xe showroom"]]},
+{g:"san-xuat",lb:"Sản xuất",vd:"Cơ khí, may mặc, nhựa, đồ gỗ, nông sản",
+ art:'<path d="M14 64V34l18 11V34l18 11V34l18 11v19z" fill="#1B49F5"/><rect x="74" y="14" width="10" height="50" fill="#A9C4FF"/><rect x="89" y="24" width="10" height="40" fill="#5993FF"/><path d="M76 9c4-5 9 1 13-4s9 0 11-3" fill="none" stroke="#A9C4FF" stroke-width="3" stroke-linecap="round"/><rect x="22" y="51" width="8" height="7" fill="#FFD9AE"/><rect x="38" y="51" width="8" height="7" fill="#FFD9AE"/><rect x="54" y="51" width="8" height="7" fill="#F6B26B"/>',
+ items:[
+  ["co-khi","Gia công theo đơn, thép, kim khí","gia công kim loại inox nhôm khuôn mẫu chế tạo máy"],
+  ["thoi-trang","Vải, phụ liệu, may theo mã hàng","quần áo may mặc giày dép túi xách xưởng may vải"],
+  ["nhua-cao-su-giay","Bao bì, nhựa, giấy, cao su","bao bì in ấn thùng carton hạt nhựa"],
+  ["do-go-noi-that","Đóng theo đơn, gỗ, ván, phụ kiện","bàn ghế tủ giường xưởng gỗ nội thất"],
+  ["nong-nghiep","Trồng trọt, chăn nuôi, nuôi trồng thủy sản","chăn nuôi trồng trọt tôm cá thủy sản trang trại lúa gạo hồ tiêu cây trồng nông sản"]]},
+{g:"xay-dung",lb:"Xây dựng, bất động sản",vd:"Thi công công trình, kinh doanh nhà đất",
+ art:'<rect x="18" y="28" width="32" height="36" fill="#1B49F5"/><path d="M24 35h7v6h-7zM37 35h7v6h-7zM24 47h7v6h-7zM37 47h7v6h-7z" fill="#DCE7FF"/><path d="M76 64V12M70 64h12" stroke="#D9660A" stroke-width="4"/><path d="M50 16h52M76 8L56 16M76 8l22 8" fill="none" stroke="#D9660A" stroke-width="3"/><path d="M60 16v18" stroke="#59657D" stroke-width="2"/><rect x="54" y="34" width="12" height="9" fill="#F6B26B"/><rect x="88" y="44" width="16" height="20" fill="#A9C4FF"/>',
+ items:[
+  ["xay-dung","Thi công công trình, giá thành từng hạng mục","nhà thầu công trình thi công xây lắp cầu đường điện nước thầu phụ"],
+  ["bat-dong-san","Bán căn hộ, nhà đất theo đợt thanh toán","nhà đất căn hộ chung cư địa ốc môi giới dự án"]]},
+{g:"dich-vu",lb:"Dịch vụ",vd:"Nhà hàng, khách sạn, vận tải, giáo dục",
+ art:'<path d="M18 54a30 30 0 0 1 60 0z" fill="#1B49F5"/><path d="M28 48a21 21 0 0 1 12-15" fill="none" stroke="#A9C4FF" stroke-width="3" stroke-linecap="round"/><rect x="12" y="56" width="72" height="8" rx="4" fill="#5993FF"/><circle cx="48" cy="19" r="5" fill="#D9660A"/><path d="M92 40h14v14a7 7 0 0 1-14 0z" fill="#F6B26B"/><path d="M106 44h3a4 4 0 0 1 0 8h-3" fill="none" stroke="#F6B26B" stroke-width="3"/><path d="M96 34c-3-4 3-5 0-9M103 34c-3-4 3-5 0-9" fill="none" stroke="#A9C4FF" stroke-width="2.5" stroke-linecap="round"/>',
+ items:[
+  ["nha-hang","Quán ăn, cà phê, chuỗi chi nhánh","quán ăn quán cà phê cafe trà sữa bia tiệc cưới ẩm thực fnb"],
+  ["khach-san","Khách sạn, homestay, khu nghỉ dưỡng","homestay resort nhà nghỉ nghỉ dưỡng đặt phòng"],
+  ["du-lich","Tour, vé, khách đoàn","tour lữ hành vé máy bay đại lý vé"],
+  ["logistic","Vận tải, giao nhận, kho bãi","vận tải vận chuyển giao nhận xe tải container kho bãi xuất nhập khẩu hải quan"],
+  ["giao-duc","Trường, trung tâm, học phí theo khóa","trường học trung tâm ngoại ngữ mầm non đào tạo khóa học"],
+  ["benh-vien-phong-kham","Phòng khám, nha khoa, vật tư y tế","y tế nha khoa phòng mạch thẩm mỹ viện spa xét nghiệm bác sĩ"],
+  ["thong-tin-truyen-thong","Phần mềm, quảng cáo, sự kiện","phần mềm công nghệ it quảng cáo marketing sự kiện agency báo chí"],
+  ["dich-vu-chuyen-mon","Tư vấn, luật, thiết kế, kiểm toán","tư vấn luật kiểm toán thiết kế kiến trúc kế toán dịch vụ nhân sự bảo vệ vệ sinh"]]}
+];
+
 window.LP_INDUSTRIES = [
 {k:"sme",lb:"Doanh nghiệp SME",ic:"🏢",acc:"#2F7BFF",co:"Công ty TNHH Thương mại Dịch vụ Minh Phát",
  h1:"Hóa đơn, sao kê, công nợ để AVA làm. Kế toán chỉ việc duyệt.",
