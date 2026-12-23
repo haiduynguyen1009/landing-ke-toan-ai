@@ -23,7 +23,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="../styles.css?v=b121d534">
 </head>
 <body>
 
@@ -38,6 +38,9 @@
       <span><small>Lĩnh vực</small><b data-i="lb"></b></span>
       <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
     </button>
+    <nav class="top-nav" aria-label="Mục trên trang">
+      <a href="#demo">Xem demo</a><a href="#tinh-nang">Tính năng</a><a href="#bang-gia">Bảng giá</a><a href="#hoi-dap">Hỏi đáp</a>
+    </nav>
     <nav class="top-act">
       <a class="tel" data-staff data-tel href="#"><span data-nv="ph"></span></a>
       <a class="btn btn-line" data-staff data-zl href="#" target="_blank" rel="noopener">Nhắn Zalo</a>
@@ -49,34 +52,40 @@
 <main>
 <!-- ===== HERO ===== -->
 <section class="hero" id="hero">
-  <div class="wrap hero-grid">
-    <div class="hero-copy">
-      <p class="hero-tag"><span data-i="ic" aria-hidden="true"></span> AMIS Kế toán cho ngành <span data-i="lb"></span></p>
+  <div class="wrap">
+    <p class="hero-tag"><span data-i="ic" aria-hidden="true"></span> AMIS Kế toán cho ngành <span data-i="lb"></span></p>
+    <div class="hero-top">
       <h1 data-i="h1"></h1>
-      <p class="lead" data-i="lead"></p>
-      <ul class="checks" id="heroChecks"></ul>
-      <div class="cta-row">
-        <a class="btn btn-acc btn-lg" href="#dang-ky">Đăng ký demo dữ liệu mẫu</a>
-        <a class="btn btn-line btn-lg" data-staff data-zl href="#" target="_blank" rel="noopener">Nhắn Zalo <span data-nv="sh"></span></a>
+      <div>
+        <p class="lead" data-i="lead"></p>
+        <div class="cta-row">
+          <a class="btn btn-acc btn-lg" href="#dang-ky">Đăng ký demo</a>
+          <a class="btn btn-line btn-lg" data-staff data-zl href="#" target="_blank" rel="noopener">Nhắn Zalo <span data-nv="sh"></span></a>
+          <a class="btn btn-line btn-lg" data-nostaff hidden href="#bang-gia">Xem bảng giá</a>
+        </div>
       </div>
     </div>
 
-    <div class="ledger" aria-label="Sổ nhật ký minh họa">
-      <div class="ledger-head">
-        <div><b>Sổ nhật ký chung</b><small data-i="co"></small></div>
-        <span class="chip-demo">Dữ liệu minh họa</span>
+    <div class="day" id="day">
+      <div class="day-head">
+        <p>Một ngày của phòng kế toán</p>
+        <button type="button" id="dayPlay">Tạm dừng</button>
       </div>
-      <table>
-        <thead><tr><th>Diễn giải</th><th>Nợ</th><th>Có</th><th class="num">Số tiền</th><th></th></tr></thead>
-        <tbody id="heroRows"></tbody>
-      </table>
-      <div class="ledger-foot" id="heroStamp" hidden>
-        <span class="stamp">Kế toán đã duyệt</span>
-        <span>4 chứng từ AVA lập, kế toán xem lại rồi ghi sổ.</span>
+      <div class="day-rail" role="tablist" aria-label="Một ngày của phòng kế toán" id="dayRail">
+        <button type="button" role="tab" data-day="0" aria-controls="dayBody"><time>8:00</time><span>Hóa đơn về</span><i></i></button>
+        <button type="button" role="tab" data-day="1" aria-controls="dayBody"><time>10:30</time><span>Khớp sao kê</span><i></i></button>
+        <button type="button" role="tab" data-day="2" aria-controls="dayBody"><time>14:00</time><span>Sếp duyệt chi</span><i></i></button>
+        <button type="button" role="tab" data-day="3" aria-controls="dayBody"><time>17:00</time><span>Xem lãi lỗ</span><i></i></button>
+      </div>
+      <div class="app">
+        <div class="app-bar"><img src="../assets/amis-ke-toan.svg" width="26" height="26" alt=""><b>Kế toán</b><span data-i="co"></span><em>Dữ liệu minh họa</em></div>
+        <div class="app-main">
+          <ul class="app-side" id="appSide" aria-hidden="true"><li>Tổng quan</li><li>Mua hàng</li><li>Bán hàng</li><li>Tiền gửi</li><li>Phê duyệt</li><li>Kho</li><li>Thuế</li><li>Báo cáo</li></ul>
+          <div class="app-body" role="tabpanel" id="dayBody"></div>
+        </div>
       </div>
     </div>
   </div>
-
 </section>
 
 <!-- ===== CHỌN NHÓM NGÀNH (chỉ hiện ở trang chung) ===== -->
@@ -156,7 +165,6 @@
     <div class="tabs" role="tablist" id="demoTabs">
       <button role="tab" data-demo="proc" aria-selected="true">Quy trình hạch toán</button>
       <button role="tab" data-demo="chat" aria-selected="false">Chat với AVA</button>
-      <button role="tab" data-demo="eco" aria-selected="false">Duyệt trên điện thoại</button>
     </div>
 
     <div data-panel="proc">
@@ -201,39 +209,6 @@
       </div>
     </div>
 
-    <div data-panel="eco" hidden>
-      <p class="sub">Bấm Duyệt để xem đề nghị từ AMIS Quy trình sang AMIS Kế toán thế nào. Dữ liệu không phải nhập hai lần.</p>
-      <div class="eco">
-        <div class="phone">
-          <div class="phone-top">AMIS Quy trình<small>Đề nghị chờ tôi duyệt</small></div>
-          <div class="req" id="reqCard">
-            <b id="reqTitle"></b>
-            <small>Phòng Mua hàng</small>
-            <p class="req-amt"><span id="reqAmt"></span> ₫</p>
-            <p class="req-st" id="reqSt">Chờ Giám đốc duyệt</p>
-            <div class="req-act">
-              <button class="btn btn-acc" type="button" id="reqOk">Duyệt đề nghị</button>
-              <button class="btn btn-line" type="button" id="reqReset" hidden>Làm lại</button>
-            </div>
-          </div>
-        </div>
-        <ol class="eco-flow">
-          <li class="on">Nhân viên lập đề nghị</li>
-          <li id="ecoS2">Giám đốc duyệt trên điện thoại</li>
-          <li id="ecoS3">AMIS Kế toán sinh chứng từ</li>
-        </ol>
-        <div class="book">
-          <div class="ledger-head">
-            <div><b>Chứng từ chờ ghi sổ</b><small>Kế toán kiểm tra rồi ghi sổ</small></div>
-            <span class="chip-demo">Dữ liệu minh họa</span>
-          </div>
-          <table>
-            <thead><tr><th>Số CT</th><th>Diễn giải</th><th>Định khoản</th><th class="num">Số tiền</th></tr></thead>
-            <tbody id="ecoBook"></tbody>
-          </table>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -388,6 +363,27 @@
   </div>
 </section>
 
+<!-- ===== BẢNG GIÁ ===== -->
+<section class="sec" id="bang-gia">
+  <div class="wrap">
+    <h2>Gói nào vừa với doanh nghiệp anh/chị? <span class="h2-more">Chọn việc cần quản lý, trang sẽ chỉ ra gói đủ dùng.</span></h2>
+    <div class="price">
+      <fieldset class="needs" id="needs">
+        <legend>Doanh nghiệp cần thêm</legend>
+        <label><input type="checkbox" value="hd"><span><b>Hợp đồng, tài sản, tiền lương</b><small>Theo dõi hợp đồng bán, tài sản cố định, bảng lương, thu nợ</small></span></label>
+        <label><input type="checkbox" value="gt"><span><b>Tính giá thành</b><small>Sản xuất, xây lắp hoặc dịch vụ cần biết lãi lỗ từng đơn, từng công trình</small></span></label>
+        <label><input type="checkbox" value="ns"><span><b>Ngân sách và phân tích sâu</b><small>Lập ngân sách, phân tích tài chính nâng cao</small></span></label>
+        <p id="needNote"></p>
+      </fieldset>
+      <div>
+        <ol class="plans" id="plans"></ol>
+        <a class="btn btn-acc btn-lg" href="#dang-ky" id="planCta"></a>
+      </div>
+    </div>
+    <p class="note">Giá niêm yết trên amis.misa.vn, xem ngày 23/12/2026, mỗi gói 3 người dùng. Doanh nghiệp siêu nhỏ theo Thông tư 58 có thể dùng gói Starter 3.650.000 ₫/năm, gói này chưa có Trợ lý AI.</p>
+  </div>
+</section>
+
 <!-- ===== LIÊN HỆ ===== -->
 <section class="sec sec-tint" id="dang-ky">
   <div class="wrap contact">
@@ -464,8 +460,8 @@
   <a class="ind-all" id="indAll" href="#">Ngành khác, xem bản chung cho mọi doanh nghiệp</a>
 </dialog>
 
-<script src="../config.js"></script>
-<script src="../data.js"></script>
-<script src="../app.js"></script>
+<script src="../config.js?v=b121d534"></script>
+<script src="../data.js?v=b121d534"></script>
+<script src="../app.js?v=b121d534"></script>
 </body>
 </html>

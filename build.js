@@ -13,6 +13,10 @@ const INDS = window.LP_INDUSTRIES;
 const attr = s => String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const cut = (s, n) => s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n)) + '…';
 
+/* mã phiên bản theo nội dung file, để trình duyệt không ghép HTML mới với JS, CSS cũ */
+const FILES = ["styles.css", "config.js", "data.js", "app.js"];
+const VER = require("crypto").createHash("md5").update(FILES.map(f => fs.readFileSync(path.join(dir, f), "utf8")).join("")).digest("hex").slice(0, 8);
+
 const tpl = fs.readFileSync(path.join(dir, 'index.html'), 'utf8');
 if (!/<!--META-->[\s\S]*<!--\/META-->/.test(tpl)) throw new Error('index.html thiếu khối <!--META-->');
 
@@ -37,6 +41,7 @@ function page(ind, sub) {
 <meta name="twitter:card" content="summary_large_image">
 <!--/META-->`;
   let html = tpl.replace(/<!--META-->[\s\S]*<!--\/META-->/, () => meta);
+  html = html.replace(/(href|src)="(styles\.css|config\.js|data\.js|app\.js)(\?v=\w+)?"/g, `$1="$2?v=${VER}"`);
   if (sub) html = html.replace(/(href|src)="(styles\.css|config\.js|data\.js|app\.js|assets\/)/g, '$1="../$2');
   return html;
 }

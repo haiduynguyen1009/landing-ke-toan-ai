@@ -42,6 +42,19 @@ window.LP_GROUPS = [
   ["dich-vu-chuyen-mon","Tư vấn, luật, thiết kế, kiểm toán","tư vấn luật kiểm toán thiết kế kiến trúc kế toán dịch vụ nhân sự bảo vệ vệ sinh"]]}
 ];
 
+/* Bảng giá niêm yết trên amis.misa.vn/amis-ke-toan (xem 23/12/2026). need: nhu cầu khiến phải lên gói này */
+window.LP_PLANS = [
+{lb:"Standard",p:4550000,need:"",add:"Tiền, bán hàng, mua hàng, kho, công cụ dụng cụ và Trợ lý AI AVA"},
+{lb:"Professional",p:5750000,need:"hd",add:"Thêm hợp đồng, tài sản cố định, tiền lương, thu nợ, khế ước vay"},
+{lb:"Enterprise",p:6950000,need:"gt",add:"Thêm tập hợp, phân bổ chi phí và tính giá thành"},
+{lb:"Enterprise Plus",p:8150000,need:"ns",add:"Thêm quản lý ngân sách và phân tích tài chính chuyên sâu"}
+];
+/* nhu cầu chọn sẵn theo ngành, dựa trên nghiệp vụ đặc thù (ft) của ngành đó */
+window.LP_NEEDS = {
+ gt:["xay-dung","hoa-my-pham","thuc-pham","giao-duc","co-khi","thoi-trang","logistic","nhua-cao-su-giay","du-lich","do-go-noi-that","nong-nghiep"],
+ hd:["dich-vu-chuyen-mon","thong-tin-truyen-thong","bat-dong-san"]
+};
+
 window.LP_INDUSTRIES = [
 {k:"sme",lb:"Doanh nghiệp SME",ic:"🏢",acc:"#2F7BFF",co:"Công ty TNHH Thương mại Dịch vụ Minh Phát",
  h1:"Hóa đơn, sao kê, công nợ để AVA làm. Kế toán chỉ việc duyệt.",

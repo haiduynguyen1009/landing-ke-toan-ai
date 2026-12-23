@@ -33,8 +33,8 @@ Chỉ sửa `config.js`, `styles.css`, `app.js` thì không cần build.
 function doPost(e) {
   var d = JSON.parse(e.postData.contents);
   var sh = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
-  if (sh.getLastRow() === 0) sh.appendRow(['Thời gian','Họ tên','Điện thoại','Công ty','Lĩnh vực','NV','utm_source','utm_medium','utm_campaign','utm_content','Trang']);
-  sh.appendRow([new Date(), d.name, "'" + d.phone, d.company, d.nganh, d.nv, d.utm_source, d.utm_medium, d.utm_campaign, d.utm_content, d.page]);
+  if (sh.getLastRow() === 0) sh.appendRow(['Thời gian','Họ tên','Điện thoại','Công ty','Lĩnh vực','Gói quan tâm','NV','utm_source','utm_medium','utm_campaign','utm_content','Trang']);
+  sh.appendRow([new Date(), d.name, "'" + d.phone, d.company, d.nganh, d.goi, d.nv, d.utm_source, d.utm_medium, d.utm_campaign, d.utm_content, d.page]);
   return ContentService.createTextOutput('ok');
 }
 ```

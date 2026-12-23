@@ -69,11 +69,10 @@
     $$('[data-i]').forEach(function (e) { e.textContent = txt[e.getAttribute('data-i')] || ''; });
     $('#pains').innerHTML = IND.pains.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
     $('#fts').innerHTML = IND.ft.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('');
-    $('#heroChecks').innerHTML = ['Hóa đơn ' + first(IND.mo) + ' từ meInvoice tự vào sổ', 'Công nợ ' + IND.kh + ' đối chiếu tự động', 'Lãi lỗ ' + IND.dt + ' xem ngay trên điện thoại'].map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('');
-    heroLedger(); renderFlow(); renderAsks(); resetChat(); resetEco();
+    FIG = figures(); renderDay(0); renderFlow(); renderAsks(); resetChat(); initNeeds();
   }
 
-  /* ===== sổ nhật ký ở hero ===== */
+  /* ===== bút toán mẫu, dùng ở bảng chọn ngành và màn hình đầu trang ===== */
   function indRng(ind) { return rng(INDS.indexOf(ind) * 7919 + 17); }
   function ledgerRows(ind, r) {
     var buy = amt(r, 2e7, 12e7), sell = amt(r, 3e7, 15e7), acc = ACC_BUY[ind.k] || '156';
@@ -84,19 +83,78 @@
       ['Thu tiền ' + first(ind.kh) + ' qua ngân hàng', '1121', '131', sell * 0.6]
     ];
   }
-  var heroTimers = [];
-  function heroLedger() {
-    heroTimers.forEach(clearTimeout); heroTimers = [];
-    var body = $('#heroRows'), stamp = $('#heroStamp');
-    body.innerHTML = ''; stamp.hidden = true;
-    var rows = ledgerRows(IND, R);
-    rows.forEach(function (r, i) {
-      var add = function () {
-        body.insertAdjacentHTML('beforeend', '<tr><td>' + esc(r[0]) + '</td><td>' + r[1] + '</td><td>' + r[2] + '</td><td class="num">' + vnd(r[3]) + '</td><td><span class="who-tag who-ava">AVA lập</span></td></tr>');
-      };
-      if (reduce) add(); else heroTimers.push(setTimeout(add, 500 + i * 650));
+  /* ===== một ngày của phòng kế toán =====
+     Phần tử có data-at="ms" được gắn class "on" sau chừng ấy thời gian: .w là chữ lúc chờ, .f là chữ khi xong */
+  var FIG, dayI = 0, dayTimers = [], dayAuto = !reduce, daySeen = false, DAY_MS = 7500;
+  var DAY_SIDE = [1, 3, 4, 7];
+  function st(at, wait, fin, cls) { return '<span class="d-st ' + (cls || 'ok') + '" data-at="' + at + '"><span class="w">' + wait + '</span><span class="f">' + fin + '</span></span>'; }
+  function dRow(a, b, n, s) { return '<li><span><b>' + esc(a) + '</b><small>' + esc(b) + '</small></span><span class="num">' + n + '</span>' + s + '</li>'; }
+  function avaSay(at, t) { return '<p class="d-ava" data-at="' + at + '"><b>AVA</b><span>' + t + '</span></p>'; }
+  function scenes() {
+    var L = ledgerRows(IND, indRng(IND)), r = rng(INDS.indexOf(IND) * 13 + 3);
+    var acc = ACC_BUY[IND.k] || '156', mo = IND.mo.split(',').map(function (s) { return s.trim(); }), ncc = cap(first(IND.ncc)), kh = cap(first(IND.kh));
+    var item = function (i) { return cap(mo[i % mo.length]); };
+    var book = 'Nợ ' + acc + ' / Có 331', eco = amt(r, 8e6, 4e7), inA = amt(r, 1e7, 6e7), inB = amt(r, 6e6, 3e7);
+    var tr = function (n) { return num1(n / 1e6) + ' triệu'; };
+    var bars = [46, 58, 51, 67, 74, 88];
+    return [
+      '<h3>Hóa đơn đầu vào sáng nay</h3><ul class="d-list">' +
+        dRow(ncc + ' A', item(0), vnd(L[0][3]), st(900, 'AVA đang đọc', book)) +
+        dRow(ncc + ' B', item(1), vnd(inA), st(1700, 'AVA đang đọc', book)) +
+        dRow(ncc + ' C', item(2), vnd(inB), st(2500, 'AVA đang đọc', book)) +
+        dRow(ncc + ' D', item(3), vnd(eco), st(3300, 'AVA đang đọc', 'Thuế suất khác lần trước', 'ask')) +
+      '</ul>' + avaSay(4100, 'Em đã lập chứng từ cho 3 hóa đơn. Còn 1 hóa đơn lệch thuế suất, anh/chị xem giúp em trước khi ghi sổ.'),
+
+      '<h3>Sao kê ngân hàng</h3><ul class="d-list">' +
+        dRow(kh + ' chuyển khoản', 'Tiền về', '+' + vnd(L[3][3]), st(900, 'Đang tìm chứng từ', 'Khớp công nợ phải thu')) +
+        dRow('Chi trả ' + first(IND.ncc), 'Tiền đi', '−' + vnd(inA), st(1700, 'Đang tìm chứng từ', 'Khớp lệnh chi')) +
+        dRow('Phí dịch vụ ngân hàng', 'Tiền đi', '−165.000', st(2500, 'Đang tìm chứng từ', 'AVA lập chứng từ mới', 'new')) +
+        dRow('Chuyển khoản không ghi nội dung', 'Tiền về', '+' + vnd(inB), st(3300, 'Đang tìm chứng từ', 'Chờ kế toán xác nhận', 'ask')) +
+      '</ul>' + avaSay(4100, 'Ba giao dịch đã có chứng từ. Khoản tiền về không ghi nội dung em để riêng, chưa hạch toán.'),
+
+      '<h3>Đề nghị thanh toán</h3><div class="d-two"><div class="phone"><div class="phone-top">AMIS Quy trình<small>Chờ Giám đốc duyệt</small></div><div class="req"><b>Thanh toán ' + esc(first(IND.mo)) + ' cho ' + esc(first(IND.ncc)) + '</b><small>Phòng Mua hàng</small><p class="req-amt">' + vnd(eco) + ' ₫</p><button class="btn btn-acc" type="button" id="reqOk" data-at="3000"><span class="w">Duyệt</span><span class="f">Đã duyệt</span></button></div></div>' +
+        '<ul class="d-list">' + dRow('Ủy nhiệm chi UNC00288', 'Nợ 331 / Có 1121', vnd(eco), st(3800, 'Chờ duyệt', 'AVA đã lập', 'new')) + dRow('Lệnh chuyển tiền', 'Ngân hàng điện tử', vnd(eco), st(4400, 'Chờ duyệt', 'Chờ kế toán gửi', 'ask')) + '</ul></div>' +
+        avaSay(5000, 'Giám đốc vừa duyệt. Em đã lập ủy nhiệm chi, kế toán kiểm tra rồi gửi ngân hàng.'),
+
+      '<h3>Kết quả tháng này</h3><dl class="d-kpi"><div><dt>Doanh thu</dt><dd>' + tr(FIG.rev) + '</dd></div><div><dt>Lãi gộp</dt><dd>' + tr(FIG.gp) + '</dd></div><div><dt>Nợ quá hạn</dt><dd class="warn">' + tr(FIG.d1 + FIG.d2 + FIG.d3) + '</dd></div></dl>' +
+        '<div class="d-bars" data-at="500" aria-hidden="true">' + bars.map(function (b, i) { return '<span><i style="height:' + b + '%"></i>' + (i === 5 ? 'Tháng này' : 'T-' + (5 - i)) + '</span>'; }).join('') + '</div>' +
+        avaSay(2400, 'Lãi gộp ' + num1(FIG.gpm * 100) + '%. Số liệu ' + esc(IND.dt) + ' đã sẵn, nợ quá hạn nằm ở ba khách, em soạn sẵn email nhắc nợ.')
+    ];
+  }
+  function renderDay(i) {
+    dayI = i; dayTimers.forEach(clearTimeout); dayTimers = [];
+    $('#day').classList.toggle('playing', dayAuto && daySeen);
+    $('#dayPlay').textContent = dayAuto ? 'Tạm dừng' : 'Tự chạy';
+    $$('#dayRail button').forEach(function (b, n) { b.setAttribute('aria-selected', n === i); });
+    $$('#appSide li').forEach(function (li, n) { li.className = n === DAY_SIDE[i] ? 'on' : ''; });
+    var body = $('#dayBody'); body.innerHTML = scenes()[i];
+    $$('[data-at]', body).forEach(function (e) {
+      if (reduce) e.classList.add('on'); else dayTimers.push(setTimeout(function () { e.classList.add('on'); }, +e.dataset.at));
     });
-    if (reduce) stamp.hidden = false; else heroTimers.push(setTimeout(function () { stamp.hidden = false; }, 500 + rows.length * 650 + 300));
+    if (dayAuto && daySeen) dayTimers.push(setTimeout(function () { renderDay((dayI + 1) % 4); }, DAY_MS));
+  }
+  function dayApprove() { /* khách tự bấm Duyệt: dừng tự chạy, làm nốt các bước sau */
+    dayAuto = false; dayTimers.forEach(clearTimeout); dayTimers = [];
+    $('#day').classList.remove('playing'); $('#dayPlay').textContent = 'Tự chạy';
+    $$('#dayBody [data-at]').forEach(function (e, n) { if (n === 0 || reduce) e.classList.add('on'); else dayTimers.push(setTimeout(function () { e.classList.add('on'); }, n * 500)); });
+  }
+
+  /* ===== bảng giá ===== */
+  var PLANS = window.LP_PLANS || [], planPick = '';
+  function initNeeds() {
+    var N = window.LP_NEEDS || {}, on = [];
+    $$('#needs input').forEach(function (c) { c.checked = (N[c.value] || []).indexOf(IND.k) >= 0; if (c.checked) on.push($('b', c.parentNode).textContent.toLowerCase()); });
+    $('#needNote').textContent = on.length ? 'Đã chọn sẵn "' + on.join(', ') + '" theo nghiệp vụ thường gặp của ngành ' + IND.lb + '. Anh/chị bỏ chọn nếu không cần.' : 'Chưa cần mục nào thì gói Standard đã có Trợ lý AI.';
+    renderPlans();
+  }
+  function renderPlans() {
+    var need = $$('#needs input:checked').map(function (c) { return c.value; }), best = 0;
+    PLANS.forEach(function (p, i) { if (need.indexOf(p.need) >= 0) best = i; });
+    planPick = PLANS[best].lb;
+    $('#plans').innerHTML = PLANS.map(function (p, i) {
+      return '<li class="' + (i === best ? 'best' : i < best ? 'in' : '') + '"><div><b>' + p.lb + '</b>' + (i === best ? '<em>Đủ dùng</em>' : '') + '<small>' + esc(p.add) + '</small></div><p>' + vnd(p.p) + ' ₫<small>mỗi năm</small></p></li>';
+    }).join('');
+    $('#planCta').textContent = 'Nhận tư vấn gói ' + planPick;
   }
 
   /* ===== máy tính ===== */
@@ -161,24 +219,28 @@
   }
 
   /* ===== chat ===== */
-  function asks() {
-    var kh = first(IND.kh), r = rng(INDS.indexOf(IND) * 31 + 5);
+  function figures() { /* số tháng này, dùng chung cho chat và màn hình đầu trang */
+    var r = rng(INDS.indexOf(IND) * 31 + 5);
     var rev = amt(r, 12e8, 60e8), gpm = 0.18 + r() * 0.16, gp = rev * gpm;
     var d1 = amt(r, 9e7, 22e7), d2 = amt(r, 5e7, 9e7), d3 = amt(r, 2e7, 5e7);
     var cash = amt(r, 6e8, 25e8), cin = amt(r, 4e8, 12e8), cout = amt(r, 3e8, 10e8);
     var nInv = 20 + Math.floor(r() * 60), nTx = 180 + Math.floor(r() * 300), nMiss = 3 + Math.floor(r() * 6), nSup = 15 + Math.floor(r() * 40);
+    return { rev: rev, gpm: gpm, gp: gp, d1: d1, d2: d2, d3: d3, cash: cash, cin: cin, cout: cout, nInv: nInv, nTx: nTx, nMiss: nMiss, nSup: nSup };
+  }
+  function asks() {
+    var kh = first(IND.kh), F = FIG;
     var row = function (a, b, c) { return '<tr><td>' + a + '</td><td' + (c ? ' class="' + c + '"' : '') + '>' + b + '</td></tr>'; };
     var tr = function (n) { return num1(n / 1e6) + ' triệu'; };
     return {
       gd: [
-        ['Lãi lỗ ' + IND.dt + ' tháng này thế nào?', 'Kết quả tháng này của ' + esc(IND.co) + ':<table>' + row('Doanh thu', tr(rev)) + row('Giá vốn', tr(rev - gp)) + row('Lãi gộp', tr(gp) + ' (' + num1(gpm * 100) + '%)') + '</table>Em đã tách sẵn số liệu ' + esc(IND.dt) + ', anh/chị mở báo cáo để xem từng dòng.'],
-        [cap(kh) + ' nào đang nợ quá hạn nhiều nhất?', 'Ba khoản quá hạn lớn nhất:<table>' + row(cap(kh) + ' A', vnd(d1) + ' ₫, 41 ngày', 'warn') + row(cap(kh) + ' B', vnd(d2) + ' ₫, 33 ngày', 'warn') + row(cap(kh) + ' C', vnd(d3) + ' ₫, 19 ngày') + '</table>Em soạn sẵn email nhắc nợ cho cả ba, kế toán xem lại rồi gửi.'],
-        ['Dòng tiền 30 ngày tới ra sao?', 'Dự báo 30 ngày tới:<table>' + row('Số dư hiện tại', tr(cash)) + row('Dự kiến thu', '+' + tr(cin)) + row('Dự kiến chi', '−' + tr(cout)) + row('Số dư cuối kỳ', tr(cash + cin - cout)) + '</table>Khoản chi lớn nhất là thanh toán cho ' + esc(first(IND.ncc)) + '.']
+        ['Lãi lỗ ' + IND.dt + ' tháng này thế nào?', 'Kết quả tháng này của ' + esc(IND.co) + ':<table>' + row('Doanh thu', tr(F.rev)) + row('Giá vốn', tr(F.rev - F.gp)) + row('Lãi gộp', tr(F.gp) + ' (' + num1(F.gpm * 100) + '%)') + '</table>Em đã tách sẵn số liệu ' + esc(IND.dt) + ', anh/chị mở báo cáo để xem từng dòng.'],
+        [cap(kh) + ' nào đang nợ quá hạn nhiều nhất?', 'Ba khoản quá hạn lớn nhất:<table>' + row(cap(kh) + ' A', vnd(F.d1) + ' ₫, 41 ngày', 'warn') + row(cap(kh) + ' B', vnd(F.d2) + ' ₫, 33 ngày', 'warn') + row(cap(kh) + ' C', vnd(F.d3) + ' ₫, 19 ngày') + '</table>Em soạn sẵn email nhắc nợ cho cả ba, kế toán xem lại rồi gửi.'],
+        ['Dòng tiền 30 ngày tới ra sao?', 'Dự báo 30 ngày tới:<table>' + row('Số dư hiện tại', tr(F.cash)) + row('Dự kiến thu', '+' + tr(F.cin)) + row('Dự kiến chi', '−' + tr(F.cout)) + row('Số dư cuối kỳ', tr(F.cash + F.cin - F.cout)) + '</table>Khoản chi lớn nhất là thanh toán cho ' + esc(first(IND.ncc)) + '.']
       ],
       kt: [
-        ['Hạch toán hóa đơn ' + first(IND.mo) + ' mới nhận', 'Em đã lấy ' + nInv + ' hóa đơn ' + esc(IND.mo) + ' từ meInvoice và lập chứng từ cho ' + (nInv - 2) + ' hóa đơn. Còn 2 hóa đơn cần anh/chị xem: một hóa đơn sai thuế suất so với lần mua trước, một hóa đơn có mặt hàng chưa có trong danh mục.'],
-        ['Đối chiếu sao kê ngân hàng tháng này', 'Sao kê tháng này có ' + nTx + ' giao dịch:<table>' + row('Đã khớp với chứng từ', nTx - nMiss - 12) + row('Em sinh chứng từ mới', 12) + row('Chưa khớp, cần xem', nMiss, 'warn') + '</table>Chứng từ mới đang chờ anh/chị duyệt ghi sổ.'],
-        ['Kiểm tra ' + first(IND.ncc) + ' có rủi ro về thuế', 'Em đã kiểm tra mã số thuế của ' + nSup + ' ' + esc(first(IND.ncc)) + ' có hóa đơn trong kỳ. Có 1 đơn vị <span class="warn"><b>ngừng hoạt động</b></span> trước ngày xuất hóa đơn, tổng giá trị ' + vnd(d3) + ' ₫. Anh/chị nên xem lại trước khi kê khai khấu trừ.']
+        ['Hạch toán hóa đơn ' + first(IND.mo) + ' mới nhận', 'Em đã lấy ' + F.nInv + ' hóa đơn ' + esc(IND.mo) + ' từ meInvoice và lập chứng từ cho ' + (F.nInv - 2) + ' hóa đơn. Còn 2 hóa đơn cần anh/chị xem: một hóa đơn sai thuế suất so với lần mua trước, một hóa đơn có mặt hàng chưa có trong danh mục.'],
+        ['Đối chiếu sao kê ngân hàng tháng này', 'Sao kê tháng này có ' + F.nTx + ' giao dịch:<table>' + row('Đã khớp với chứng từ', F.nTx - F.nMiss - 12) + row('Em sinh chứng từ mới', 12) + row('Chưa khớp, cần xem', F.nMiss, 'warn') + '</table>Chứng từ mới đang chờ anh/chị duyệt ghi sổ.'],
+        ['Kiểm tra ' + first(IND.ncc) + ' có rủi ro về thuế', 'Em đã kiểm tra mã số thuế của ' + F.nSup + ' ' + esc(first(IND.ncc)) + ' có hóa đơn trong kỳ. Có 1 đơn vị <span class="warn"><b>ngừng hoạt động</b></span> trước ngày xuất hóa đơn, tổng giá trị ' + vnd(F.d3) + ' ₫. Anh/chị nên xem lại trước khi kê khai khấu trừ.']
       ]
     };
   }
@@ -206,27 +268,6 @@
     chatTimer = setTimeout(function () { t.classList.remove('pending'); t.innerHTML = q[1]; $('#chatLog').scrollTop = 1e6; }, 900);
   }
 
-  /* ===== phê duyệt ===== */
-  var ecoAmt;
-  function resetEco() {
-    ecoAmt = amt(rng(INDS.indexOf(IND) * 13 + 3), 8e6, 4e7);
-    $('#reqTitle').textContent = 'Đề nghị thanh toán ' + first(IND.mo) + ' cho ' + first(IND.ncc);
-    $('#reqAmt').textContent = vnd(ecoAmt);
-    $('#reqSt').textContent = 'Chờ Giám đốc duyệt'; $('#reqSt').className = 'req-st';
-    $('#reqOk').hidden = false; $('#reqReset').hidden = true;
-    $('#ecoS2').className = ''; $('#ecoS3').className = '';
-    $('#ecoBook').innerHTML = '';
-  }
-  function approve() {
-    $('#reqSt').textContent = 'Đã duyệt'; $('#reqSt').className = 'req-st ok';
-    $('#reqOk').hidden = true; $('#reqReset').hidden = false;
-    $('#ecoS2').className = 'on';
-    setTimeout(function () {
-      $('#ecoS3').className = 'on';
-      $('#ecoBook').innerHTML = '<tr><td>UNC00288</td><td>Thanh toán ' + esc(first(IND.mo)) + ' cho ' + esc(first(IND.ncc)) + '</td><td>Nợ 331 / Có 1121</td><td class="num">' + vnd(ecoAmt) + '</td></tr>';
-    }, reduce ? 0 : 600);
-  }
-
   /* ===== form ===== */
   function submitLead(e) {
     e.preventDefault();
@@ -235,7 +276,7 @@
     var d = {}; new FormData(f).forEach(function (v, k) { d[k] = String(v).trim(); });
     if (!d.name) { err.textContent = 'Anh/chị điền giúp họ và tên.'; err.hidden = false; f.name.focus(); return; }
     if (!/^[0-9+ .]{9,15}$/.test(d.phone)) { err.textContent = 'Số điện thoại chưa đúng, anh/chị kiểm tra lại giúp.'; err.hidden = false; f.phone.focus(); return; }
-    d.nganh = IND.lb; d.nv = NV ? NV.code : (nvCode || '');
+    d.nganh = IND.lb; d.goi = planPick; d.nv = NV ? NV.code : (nvCode || '');
     ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'].forEach(function (k) { d[k] = params.get(k) || ''; });
     d.time = new Date().toISOString(); d.page = location.origin + location.pathname;
     var thanks = function () { f.reset(); ok.textContent = 'Đã nhận đăng ký. ' + (NV ? cap(NV.pro) + ' ' + NV.short : 'Chuyên viên MISA') + ' sẽ gọi lại cho anh/chị trong giờ làm việc.'; ok.hidden = false; };
@@ -247,7 +288,7 @@
         .catch(function () { err.textContent = 'Chưa gửi được do lỗi mạng. Anh/chị thử lại hoặc nhắn Zalo giúp.'; err.hidden = false; })
         .then(function () { btn.disabled = false; btn.textContent = 'Đăng ký demo'; });
     } else if (NV && NV.email) {
-      var body = ['Họ tên: ' + d.name, 'Điện thoại: ' + d.phone, 'Công ty: ' + d.company, 'Lĩnh vực: ' + d.nganh].join('\n');
+      var body = ['Họ tên: ' + d.name, 'Điện thoại: ' + d.phone, 'Công ty: ' + d.company, 'Lĩnh vực: ' + d.nganh, 'Gói quan tâm: ' + d.goi].join('\n');
       location.href = 'mailto:' + NV.email + '?subject=' + encodeURIComponent('Đăng ký demo AMIS Kế toán - ' + d.name) + '&body=' + encodeURIComponent(body);
       ok.textContent = 'Ứng dụng email vừa mở với nội dung điền sẵn, anh/chị bấm Gửi để hoàn tất.'; ok.hidden = false;
     } else {
@@ -313,11 +354,14 @@
   /* ===== khởi động ===== */
   initPick();
   document.addEventListener('click', function (e) {
-    var t = e.target.closest('[data-open-ind],[data-close-ind],[data-grp],.asks button,#procTabs button,#demoTabs button');
+    var t = e.target.closest('[data-open-ind],[data-close-ind],[data-grp],[data-day],#reqOk,#dayPlay,.asks button,#procTabs button,#demoTabs button');
     if (!t) { if (e.target === dlg) dlg.close(); return; }
     if (t.matches('[data-open-ind]')) openPick(groupOf(IND.k));
     else if (t.matches('[data-close-ind]')) dlg.close();
     else if (t.matches('[data-grp]')) { if (dlg.open) { $('#indQ').value = ''; showGroup(t.dataset.grp); } else openPick(t.dataset.grp); }
+    else if (t.matches('[data-day]')) { dayAuto = false; renderDay(+t.dataset.day); }
+    else if (t.matches('#reqOk')) { if (!t.classList.contains('on')) dayApprove(); }
+    else if (t.matches('#dayPlay')) { dayAuto = !dayAuto; if (dayAuto) renderDay(dayI); else { $('#day').classList.remove('playing'); t.textContent = 'Tự chạy'; dayTimers.forEach(clearTimeout); $$('#dayBody [data-at]').forEach(function (e) { e.classList.add('on'); }); } }
     else if (t.matches('.asks button')) ask(t);
     else if (t.matches('#procTabs button')) { flowKey = t.dataset.flow; runFlow(); }
     else if (t.matches('#demoTabs button')) {
@@ -327,8 +371,7 @@
   });
   ['rInv', 'rBank', 'rDebt'].forEach(function (id) { $('#' + id).addEventListener('input', calc); });
   $('#procRun').addEventListener('click', runFlow);
-  $('#reqOk').addEventListener('click', approve);
-  $('#reqReset').addEventListener('click', resetEco);
+  $('#needs').addEventListener('change', renderPlans);
   $('#leadForm').addEventListener('submit', submitLead);
 
   applyStaff();
@@ -339,5 +382,10 @@
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (en) { if (en[0].isIntersecting) { io.disconnect(); runFlow(); } }, { threshold: 0.35 });
     io.observe($('#demo .proc'));
+    /* màn hình đầu trang chỉ tự chạy khi đang nằm trong khung nhìn */
+    new IntersectionObserver(function (en) {
+      var v = en[en.length - 1].isIntersecting; if (v === daySeen) return;
+      daySeen = v; if (dayAuto) renderDay(dayI);
+    }, { threshold: 0.25 }).observe($('#day'));
   }
 })();
